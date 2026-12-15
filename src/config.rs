@@ -177,8 +177,10 @@ mod tests {
     #[test]
     fn round_trip_and_repair() {
         let dir = std::env::temp_dir().join(format!("pcompanion-config-{}", std::process::id()));
-        let mut c = Config::default();
-        c.tempo_bpm = 97.5;
+        let mut c = Config {
+            tempo_bpm: 97.5,
+            ..Config::default()
+        };
         let mut bank = c.bank();
         bank[7].set(3, 5, 99);
         c.set_bank(&bank);

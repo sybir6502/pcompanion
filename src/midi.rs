@@ -121,10 +121,10 @@ impl PadMap {
     /// The instrument a note-on strikes (`channel` 0-based).
     pub fn instrument(&self, channel: u8, note: u8) -> Option<usize> {
         let first = self.channel.clamp(1, 16) - 1;
-        if channel == first || channel == first + 1 {
-            if let Some(pad) = self.notes.iter().position(|&n| n == note) {
-                return Some(pad + 8 * (channel - first) as usize);
-            }
+        if (channel == first || channel == first + 1)
+            && let Some(pad) = self.notes.iter().position(|&n| n == note)
+        {
+            return Some(pad + 8 * (channel - first) as usize);
         }
         if self.general_midi && channel == GM_CHANNEL {
             return GM_NOTES.iter().position(|ns| ns.contains(&note));

@@ -435,15 +435,15 @@ pub fn engine(sample_rate: u32, bank: &[Pattern; PATTERNS]) -> (Engine, Remote) 
 }
 
 impl Remote {
-    /// Sends a command (dropped when the queue is full: the audio thread is stuck).
-    pub fn send(&mut self, c: Command) {
-        let _ = self.commands.push(c);
+    /// Sends a command; `false` when the queue is full (the audio thread is stuck).
+    pub fn send(&mut self, c: Command) -> bool {
+        self.commands.push(c).is_ok()
     }
 
     /// Builds a reverb with `settings` and sends it.
     pub fn set_reverb(&mut self, settings: &ReverbSettings) {
         let unit = ReverbUnit::new(self.sample_rate, &settings.clamped());
-        self.send(Command::Reverb(unit));
+        let _ = self.send(Command::Reverb(unit));
     }
 
     /// Takes what came from the audio thread: updates [`Remote::last`] (with the hits of
@@ -729,13 +729,12 @@ impl Engine {
         let [sl, sr] = &mut self.send;
         let (sl, sr) = (&mut sl[..frames], &mut sr[..frames]);
         self.reverb.process(sl, sr);
-        if let Some(old) = self.reverb.finished() {
-            if let Err(rtrb::PushError::Full(Spent::Reverb(old))) =
+        if let Some(old) = self.reverb.finished()
+            && let Err(rtrb::PushError::Full(Spent::Reverb(old))) =
                 self.spent.push(Spent::Reverb(old))
-            {
-                // No room to give it back: keep it fading silently until there is.
-                std::mem::forget(old);
-            }
+        {
+            // No room to give it back: keep it fading silently until there is.
+            std::mem::forget(old);
         }
         let ret = self.reverb_return;
         for k in 0..frames {
@@ -875,12 +874,11 @@ impl Engine {
                 }
             }
             Command::Reverb(unit) => {
-                if let Some(old) = self.reverb.swap(unit) {
-                    if let Err(rtrb::PushError::Full(Spent::Reverb(old))) =
+                if let Some(old) = self.reverb.swap(unit)
+                    && let Err(rtrb::PushError::Full(Spent::Reverb(old))) =
                         self.spent.push(Spent::Reverb(old))
-                    {
-                        std::mem::forget(old);
-                    }
+                {
+                    std::mem::forget(old);
                 }
             }
             Command::Pads(map) => self.pads = map,

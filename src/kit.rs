@@ -491,7 +491,7 @@ mod tests {
         assert!((kick.peak() - 0.5).abs() < 0.06, "{}", kick.peak());
         assert_eq!(kit.names.len(), INSTRUMENTS);
         assert_eq!(kit.choke[5], Some(1));
-        assert_eq!(list_kits(dir.parent().unwrap()).contains(&dir), true);
+        assert!(list_kits(dir.parent().unwrap()).contains(&dir));
         std::fs::remove_dir_all(&dir).unwrap();
     }
 

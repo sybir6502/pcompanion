@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a4152"/>
+      <stop offset="1" stop-color="#1b1f29"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#262b37"/>
+      <stop offset="1" stop-color="#14171e"/>
+    </linearGradient>
+    <linearGradient id="pad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5a6274"/>
+      <stop offset="0.5" stop-color="#3d4352"/>
+      <stop offset="1" stop-color="#2a2f3a"/>
+    </linearGradient>
+    <radialGradient id="lit" cx="0.4" cy="0.35" r="0.8">
+      <stop offset="0" stop-color="#ffe2a8"/>
+      <stop offset="0.45" stop-color="#f0a83c"/>
+      <stop offset="1" stop-color="#b8601a"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0.55" stop-color="#f0a83c" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#f0a83c" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- console body -->
+  <rect x="12" y="12" width="232" height="232" rx="48" fill="url(#body)"/>
+  <rect x="12.5" y="12.5" width="231" height="231" rx="47.5" fill="none" stroke="#5a6378" stroke-opacity="0.6"/>
+
+  <!-- step sequencer: sixteen lights -->
+  <rect x="30" y="34" width="196" height="34" rx="10" fill="#0a0c11"/>
+    <rect x="38.00" y="44" width="8.5" height="14" rx="2" fill="#f07828"/>
+    <rect x="49.25" y="44" width="8.5" height="14" rx="2" fill="#2a2f3a"/>
+    <rect x="60.50" y="44" width="8.5" height="14" rx="2" fill="#2a2f3a"/>
+    <rect x="71.75" y="44" width="8.5" height="14" rx="2" fill="#2a2f3a"/>
+    <rect x="83.00" y="44" width="8.5" height="14" rx="2" fill="#e6af3c"/>
+    <rect x="94.25" y="44" width="8.5" height="14" rx="2" fill="#2a2f3a"/>
+    <rect x="105.50" y="44" width="8.5" height="14" rx="2" fill="#e6af3c"/>
+    <rect x="116.75" y="44" width="8.5" height="14" rx="2" fill="#2a2f3a"/>
+    <rect x="128.00" y="44" width="8.5" height="14" rx="2" fill="#f07828"/>
+    <rect x="139.25" y="44" width="8.5" height="14" rx="2" fill="#2a2f3a"/>
+    <rect x="150.50" y="44" width="8.5" height="14" rx="2" fill="#2a2f3a"/>
+    <rect x="161.75" y="44" width="8.5" height="14" rx="2" fill="#2a2f3a"/>
+    <rect x="173.00" y="44" width="8.5" height="14" rx="2" fill="#e6af3c"/>
+    <rect x="184.25" y="44" width="8.5" height="14" rx="2" fill="#2a2f3a"/>
+    <rect x="195.50" y="44" width="8.5" height="14" rx="2" fill="#e6af3c"/>
+    <rect x="206.75" y="44" width="8.5" height="14" rx="2" fill="#2a2f3a"/>
+  <!-- playhead -->
+  <rect x="104.25" y="40" width="12.5" height="22" rx="3" fill="none" stroke="#5ac8e6" stroke-width="2"/>
+
+  <!-- knobs -->
+  <g>
+    <circle cx="52" cy="98" r="12" fill="#0b0d12"/>
+    <circle cx="52" cy="98" r="9.5" fill="#c9ced8"/>
+    <line x1="52" y1="98" x2="58" y2="91" stroke="#14171e" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="90" cy="98" r="12" fill="#0b0d12"/>
+    <circle cx="90" cy="98" r="9.5" fill="#c9ced8"/>
+    <line x1="90" y1="98" x2="83" y2="91" stroke="#14171e" stroke-width="3" stroke-linecap="round"/>
+    <rect x="120" y="90" width="98" height="16" rx="5" fill="#0a0c11"/>
+    <text x="169" y="103" font-family="monospace" font-size="13" fill="#e6af3c" text-anchor="middle">120 BPM</text>
+  </g>
+
+  <!-- pads -->
+  <rect x="30" y="124" width="196" height="100" rx="14" fill="url(#panel)"/>
+    <rect x="32" y="126" width="50" height="50" rx="12" fill="url(#glow)"/>
+    <rect x="38" y="132" width="38" height="38" rx="7" fill="url(#lit)" stroke="#0b0d12" stroke-width="1.5"/>
+    <rect x="84" y="132" width="38" height="38" rx="7" fill="url(#pad)" stroke="#0b0d12" stroke-width="1.5"/>
+    <rect x="130" y="132" width="38" height="38" rx="7" fill="url(#pad)" stroke="#0b0d12" stroke-width="1.5"/>
+    <rect x="176" y="132" width="38" height="38" rx="7" fill="url(#pad)" stroke="#0b0d12" stroke-width="1.5"/>
+    <rect x="38" y="178" width="38" height="38" rx="7" fill="url(#pad)" stroke="#0b0d12" stroke-width="1.5"/>
+    <rect x="84" y="178" width="38" height="38" rx="7" fill="url(#pad)" stroke="#0b0d12" stroke-width="1.5"/>
+    <rect x="124" y="172" width="50" height="50" rx="12" fill="url(#glow)"/>
+    <rect x="130" y="178" width="38" height="38" rx="7" fill="url(#lit)" stroke="#0b0d12" stroke-width="1.5"/>
+    <rect x="176" y="178" width="38" height="38" rx="7" fill="url(#pad)" stroke="#0b0d12" stroke-width="1.5"/>
+</svg>
