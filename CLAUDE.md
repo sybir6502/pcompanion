@@ -1,6 +1,8 @@
 # Zasady projektu
 
 - Rozmowa i dokumentacja po polsku; kod, komentarze i nazwy w kodzie po angielsku.
+  Wyjątek: `README.md` jest po angielsku, a `README.pl.md` to jego polska wersja;
+  przy zmianach aktualizować oba.
 - Tylko Linux (Ubuntu), audio i MIDI przez API JACK (w praktyce PipeWire).
 - pcompanion to węzeł recordera (repozytorium `sybir6502/recorder`): klocki DSP
   (`dsp::synth`, pogłos, limiter) i protokół sieciowy (`netaudio`, w tym pakiet Sync)
